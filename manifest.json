@@ -1,0 +1,16 @@
+{
+  "name": "默夢 - 智能夢境空間",
+  "short_name": "默夢",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#12122A",
+  "theme_color": "#12122A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3094/3094411.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
