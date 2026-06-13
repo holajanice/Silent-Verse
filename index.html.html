@@ -133,6 +133,22 @@
         .form-control:focus { outline: none; border-bottom-color: var(--kuromi-purple); }
         select.form-control { background-color: #1A1A3A; color: white; }
 
+        /* 擴大後的夢境內容輸入框樣式（專為長文本優化） */
+        textarea.form-control {
+            font-size: 18px;
+            line-height: 1.6;
+            resize: vertical;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        textarea.form-control:focus {
+            border-color: var(--kuromi-purple);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 10px var(--kuromi-glow);
+        }
+
         /* 日曆組件 */
         input[type="date"].form-control { color-scheme: dark; font-size: 20px; padding: 10px; }
 
@@ -170,19 +186,49 @@
         .index-list-item:active { transform: scale(0.98) translateX(0); background: rgba(255,255,255,0.08); }
         .no-data { text-align: center; color: rgba(255,255,255,0.3); padding: 30px; font-size: 16px; }
 
-        /* 主題管理面板區塊 */
+        /* 主題管理面板區塊 - 修正對齊與按鈕突出問題 */
         .category-manage-box {
             background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 18px; padding: 15px; margin-bottom: 20px;
+            border-radius: 18px; padding: 18px; margin-bottom: 25px;
         }
-        .category-manage-title { font-size: 15px; color: var(--neon-accent); margin-bottom: 10px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-        .inline-action-row { display: flex; gap: 8px; margin-bottom: 10px; }
-        .inline-action-row input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: white; padding: 8px 12px; font-size: 15px; }
-        .inline-action-row input:focus { outline: none; border-color: var(--kuromi-purple); }
+        .category-manage-title { font-size: 15px; color: var(--neon-accent); margin-bottom: 12px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
         
-        .inline-btn { background: var(--kuromi-purple); border: none; color: white; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; }
-        @media (hover: hover) { .inline-btn:hover { background: #b075f0; box-shadow: 0 0 8px var(--kuromi-glow); } }
-        .inline-btn:active { transform: scale(0.95); }
+        /* 左右 50/50 完美等高對齊佈局 */
+        .inline-action-row { 
+            display: flex; 
+            gap: 12px; 
+            align-items: center; 
+            width: 100%;
+        }
+        .inline-action-row input { 
+            flex: 1; 
+            background: rgba(255,255,255,0.06); 
+            border: 1px solid rgba(255,255,255,0.15); 
+            border-radius: 12px; 
+            color: white; 
+            padding: 12px; 
+            font-size: 16px;
+            height: 48px; /* 固定高度維持水平線平衡 */
+        }
+        .inline-action-row input:focus { outline: none; border-color: var(--kuromi-purple); background: rgba(255,255,255,0.1); }
+        
+        .inline-btn { 
+            flex: 1; /* 讓按鈕與輸入框對等平分空間，確保對齊不突兀 */
+            background: var(--kuromi-purple); 
+            border: none; 
+            color: white; 
+            padding: 12px; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            height: 48px; /* 齊高 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (hover: hover) { .inline-btn:hover { background: #b075f0; box-shadow: 0 0 12px var(--kuromi-glow); } }
+        .inline-btn:active { transform: scale(0.96); }
 
         /* 類別小卡片 Grid 排版 */
         .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
@@ -353,7 +399,8 @@
 
         <div class="form-group">
             <label>夢境具體內容</label>
-            <textarea id="dream-content" class="form-control" rows="5" placeholder="詳細描寫夢境情節..."></textarea>
+            <!-- 電話版優化：預設行數提升至 15 行，擴大輸入視野 -->
+            <textarea id="dream-content" class="form-control" rows="15" placeholder="詳細描寫夢境情節..."></textarea>
         </div>
 
         <div class="footer-btns">
@@ -386,7 +433,7 @@
             <button class="home-direct-btn" onclick="navigateTo('dashboard-screen')">🏠 主頁</button>
         </div>
 
-        <!-- 類別管理面板 -->
+        <!-- 修正後的類別管理面板：完美等寬等高水平對齊 -->
         <div class="category-manage-box">
             <div class="category-manage-title">🛠️ 類別自訂管理面板</div>
             <div class="inline-action-row">
@@ -439,7 +486,6 @@
                 selectEl.appendChild(opt);
             });
             const otherOpt = document.createElement('option');
-            otherOpt.value = "ignore";
             otherOpt.value = "其他";
             otherOpt.innerText = "其他 (自行輸入)";
             selectEl.appendChild(otherOpt);
